@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<title>Calvin's Home Fixology &mdash; Residential Contractor, Chattanooga TN</title>
+<meta name="description" content="Residential contractor in Chattanooga, Tennessee. Repairs, carpentry, drywall, tile, fences and additions. Free estimates. Call (423) 505-2708.">
+<style>
+  :root{
+    /* Brand colours sampled from the company's current logo -- forest green roof,
+       gold window panes. See research.md section 3. */
+    --brand:#0F5A2E; --brand-dk:#073C1D; --brand-lt:#1C7A42;
+    --gold:#C9A96A; --gold-bg:#FAF6EC; --gold-ink:#6B5531; --gold-line:#EADCC0;
+    --ink:#161C28; --muted-tx:#53607340; --tx:#4E5B6E; --onblue:#C3DCCB;
+    --paper:#F6F9F6; --card:#FFFFFF; --line:#E2EAE4;
+    --wrap:1120px; --r:14px;
+    --shadow:0 1px 2px rgba(7,60,29,.07), 0 6px 20px rgba(7,60,29,.10);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:17px; line-height:1.62; overflow-x:hidden;
+  }
+  img{max-width:100%; height:auto; display:block}
+  h1,h2,h3{line-height:1.18; margin:0; letter-spacing:-.016em; font-weight:800}
+  p{margin:0}
+  a{color:var(--brand)}
+  .wrap{width:100%; max-width:var(--wrap); margin:0 auto; padding:0 20px}
+  .eyebrow{font-size:12px; font-weight:800; letter-spacing:.15em; text-transform:uppercase;
+    color:var(--brand); margin:0 0 14px}
+
+  /* ---- buttons: every tap target >= 48px tall ---- */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    min-height:56px; padding:15px 26px; border-radius:999px;
+    font-size:18px; font-weight:800; text-decoration:none; color:#fff;
+    background:var(--brand); border:2px solid var(--brand);
+    box-shadow:var(--shadow); max-width:100%; text-align:center;
+  }
+  .btn:active{background:var(--brand-dk); border-color:var(--brand-dk)}
+  .btn-gold{background:var(--gold); border-color:var(--gold); color:#2A2113}
+  .btn-gold:active{filter:brightness(.93)}
+  .btn-ghost{background:transparent; color:#EEF3FB; border:2px solid rgba(238,243,251,.5); box-shadow:none; font-weight:700}
+  .btn-outline{background:#fff; color:var(--brand); border:2px solid var(--brand); box-shadow:none}
+  .btn-row{display:flex; flex-wrap:wrap; gap:14px; margin-top:26px}
+
+  /* ---- bars ---- */
+  .demo{background:var(--gold-bg); color:var(--gold-ink); border-bottom:1px solid var(--gold-line);
+    padding:11px 0; font-size:14px; font-weight:700; text-align:center}
+  .topbar{background:var(--brand-dk); color:#EEF3FB; padding:10px 0}
+  .topbar-in{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px}
+  .topbar .where{font-size:13.5px; font-weight:700; color:var(--onblue); letter-spacing:.04em}
+  .topbar a.tel{display:inline-flex; align-items:center; min-height:48px; padding:6px 14px; border-radius:10px;
+    color:#EEF3FB; text-decoration:none; font-weight:800; font-size:17px; border:1px solid rgba(238,243,251,.3)}
+
+  /* ---- hero ---- */
+  .hero{background:var(--brand); color:#EEF3FB; padding:44px 0 50px; position:relative; overflow:hidden}
+  .hero::after{content:""; position:absolute; inset:0; pointer-events:none;
+    background:
+      radial-gradient(70% 120% at 108% 2%, rgba(201,169,106,.30) 0%, rgba(201,169,106,0) 60%),
+      radial-gradient(62% 100% at -10% 100%, rgba(28,122,66,.60) 0%, rgba(28,122,66,0) 64%)}
+  .hero-in{position:relative; z-index:1; display:grid; grid-template-columns:1.1fr .9fr; gap:38px; align-items:center}
+  .hero-copy{min-width:0}
+  .wordmark{display:flex; align-items:center; gap:14px; margin-bottom:22px; flex-wrap:wrap}
+  .wordmark .mark{width:66px; height:52px; flex:0 0 66px; display:grid; place-items:center}
+  .wordmark .mark svg{width:66px; height:46px; display:block}
+  .wordmark .name{font-size:20px; font-weight:800; letter-spacing:-.01em; line-height:1.22}
+  .wordmark .name span{display:block; font-size:11.5px; font-weight:700; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--onblue); margin-top:3px}
+  .hero h1{font-size:clamp(28px,5.9vw,47px)}
+  .hero .lede{margin-top:18px; font-size:clamp(17px,2.2vw,20px); color:var(--onblue); max-width:58ch}
+  .hero .lede b{color:#fff}
+  .hero-shot{min-width:0}
+  .hero-shot img{width:100%; border-radius:var(--r); box-shadow:0 10px 36px rgba(0,0,0,.34)}
+  .hero-shot figcaption{margin-top:10px; font-size:13.5px; color:var(--onblue); line-height:1.5}
+  .trust-inline{display:flex; flex-wrap:wrap; gap:10px 22px; margin-top:26px;
+    font-size:14.5px; color:var(--onblue); font-weight:600}
+  .trust-inline i{color:#fff; font-style:normal; font-weight:800}
+
+  /* ---- proof ---- */
+  .proof{background:var(--brand-dk); color:#fff; padding:26px 0}
+  .proof-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; text-align:center}
+  .proof .n{font-size:clamp(24px,4.6vw,35px); font-weight:800; letter-spacing:-.02em; display:block}
+  .proof .l{font-size:12.5px; font-weight:700; letter-spacing:.07em; text-transform:uppercase;
+    opacity:.9; margin-top:4px; display:block; line-height:1.4}
+
+  /* ---- sections ---- */
+  section{padding:54px 0}
+  .alt{background:#EAF2EC; border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+  .sec-head{max-width:70ch; margin-bottom:34px}
+  .sec-head h2{font-size:clamp(24px,4.1vw,35px)}
+  .sec-head p{margin-top:14px; color:var(--tx); font-size:17.5px}
+
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(255px,1fr)); gap:18px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+    padding:26px 24px; box-shadow:var(--shadow)}
+  .card .ic{width:42px; height:42px; border-radius:10px; background:var(--gold-bg);
+    display:grid; place-items:center; margin-bottom:16px}
+  .card .ic svg{width:23px; height:23px; display:block}
+  .card h3{font-size:19px; margin-bottom:9px}
+  .card p{color:var(--tx); font-size:16.5px}
+
+  /* ---- service list straight off the van ---- */
+  .vanlist{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:10px 22px;
+    background:var(--card); border:1px solid var(--line); border-left:5px solid var(--brand);
+    border-radius:var(--r); padding:26px 24px; box-shadow:var(--shadow); margin-top:22px}
+  .vanlist li{font-size:16.5px; font-weight:600; color:var(--ink)}
+  .vanlist ul{margin:0; padding-left:20px}
+  .vancap{margin-top:14px; font-size:14px; color:var(--tx)}
+
+  /* ---- two ways ---- */
+  .ways{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+  .way{background:var(--card); border:1px solid var(--line); border-left:5px solid var(--brand);
+    border-radius:var(--r); padding:26px 24px; box-shadow:var(--shadow)}
+  .way.b{border-left-color:var(--gold)}
+  .way h3{font-size:20px; margin-bottom:10px}
+  .way p{color:var(--tx); font-size:16.5px}
+
+  /* ---- gallery ---- */
+  .gal{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; align-items:start}
+  figure.shot{margin:0; background:var(--card); border:1px solid var(--line);
+    border-radius:var(--r); overflow:hidden; box-shadow:var(--shadow)}
+  figure.shot img{width:100%; aspect-ratio:4/3; object-fit:cover; object-position:center}
+  figure.shot figcaption{padding:14px 16px; font-size:14.5px; color:var(--tx); line-height:1.5}
+
+  /* ---- reviews ---- */
+  .revs{display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:18px}
+  .rev{background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+    padding:24px 22px; box-shadow:var(--shadow); display:flex; flex-direction:column}
+  .rev .stars{color:#E8A317; font-size:16px; letter-spacing:2px; margin-bottom:11px}
+  .rev p{font-size:16.5px; color:var(--ink)}
+  .rev .who{margin-top:14px; font-size:14px; color:var(--tx); font-weight:700}
+  .revnote{margin-top:22px; font-size:14.5px; color:var(--tx)}
+
+  /* ---- hours ---- */
+  .hours{background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+    box-shadow:var(--shadow); overflow:hidden; max-width:520px}
+  .hours .row{display:flex; justify-content:space-between; gap:16px; padding:13px 22px;
+    border-bottom:1px solid var(--line); font-size:16.5px}
+  .hours .row:last-child{border-bottom:0}
+  .hours .row b{font-weight:700}
+  .hours .row.off{color:var(--tx)}
+
+  /* ---- badges ---- */
+  .badges{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:18px}
+  .badge{background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+    padding:24px 22px; box-shadow:var(--shadow)}
+  .badge .t{font-weight:800; font-size:17.5px; margin-bottom:7px}
+  .badge .d{color:var(--tx); font-size:16px}
+
+  /* ---- closing ---- */
+  .closing{background:var(--brand); color:#EEF3FB; padding:56px 0; text-align:center}
+  .closing h2{font-size:clamp(24px,4.3vw,35px); max-width:22ch; margin:0 auto}
+  .closing p{margin-top:14px; color:var(--onblue); font-size:17.5px}
+  .closing .bignum{display:inline-block; margin-top:22px; font-size:clamp(28px,6vw,42px);
+    font-weight:800; color:#fff; text-decoration:none; letter-spacing:-.02em}
+  .closing .btn-row{justify-content:center}
+
+  footer{background:var(--brand-dk); color:var(--onblue); padding:26px 0; font-size:14.5px}
+  .f-in{display:flex; flex-wrap:wrap; gap:8px 20px; justify-content:space-between; align-items:center}
+  footer a{display:inline-flex; align-items:center; min-height:48px; padding:4px 14px;
+    border-radius:10px; border:1px solid rgba(238,243,251,.28);
+    color:#EEF3FB; font-weight:700; text-decoration:none}
+
+  /* ---- sticky mobile call bar ---- */
+  .callbar{display:none}
+
+  @media (max-width:900px){
+    .hero-in{grid-template-columns:1fr; gap:28px}
+    .ways{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    body{font-size:16.5px}
+    section{padding:42px 0}
+    .proof-grid{grid-template-columns:1fr; gap:16px}
+    .hero{padding:34px 0 40px}
+    .btn{width:100%}
+    .btn-row{gap:12px}
+    .callbar{
+      display:block; position:fixed; left:0; right:0; bottom:0; z-index:50;
+      background:var(--brand-dk); border-top:1px solid rgba(255,255,255,.14);
+      padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    }
+    .callbar a{display:flex; align-items:center; justify-content:center; min-height:54px;
+      border-radius:999px; background:var(--gold); color:#2A2113; font-weight:800;
+      font-size:18px; text-decoration:none}
+    body{padding-bottom:84px}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo">Sample site &mdash; built as a demonstration. Not published and not indexed.</div>
+
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <span class="where">CHATTANOOGA, TENNESSEE &middot; MON&ndash;FRI 7:30&ndash;4:30</span>
+    <a class="tel" href="tel:+14235052708">(423)&nbsp;505-2708</a>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <div class="wordmark">
+        <span class="mark" aria-hidden="true">
+          <!-- Roof-and-windows mark redrawn from the company's own van graphic. -->
+          <svg viewBox="0 0 132 92" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 74 L40 30 L66 60 L92 30 L128 74 L116 74 L92 45 L66 75 L40 45 L16 74 Z" fill="#EEF3FB"/>
+            <rect x="58" y="24" width="16" height="20" fill="#EEF3FB"/>
+            <rect x="34" y="52" width="9" height="9" fill="#C9A96A"/>
+            <rect x="45" y="52" width="9" height="9" fill="#C9A96A"/>
+            <rect x="78" y="52" width="9" height="9" fill="#C9A96A"/>
+            <rect x="89" y="52" width="9" height="9" fill="#C9A96A"/>
+          </svg>
+        </span>
+        <span class="name">Calvin's Home Fixology<span>Residential Contractor</span></span>
+      </div>
+
+      <h1>The small repair and the whole addition &mdash; same crew, same phone number.</h1>
+
+      <p class="lede">Renovations, repairs and new construction &mdash; residential and
+        commercial &mdash; across Chattanooga and the surrounding area.
+        <b>Free estimates.</b> Start with a phone call and we will tell you straight
+        whether we are the right people for the job.</p>
+
+      <div class="btn-row">
+        <a class="btn btn-gold" href="tel:+14235052708">Call (423)&nbsp;505-2708</a>
+        <a class="btn btn-ghost" href="#work">See the work</a>
+      </div>
+
+      <div class="trust-inline">
+        <span><i>4.9</i> out of 5 on Google</span>
+        <span><i>109</i> reviews</span>
+        <span><i>Licensed</i> TN contractor #72074</span>
+        <span><i>Free</i> estimates</span>
+      </div>
+    </div>
+
+    <figure class="hero-shot">
+      <img src="images/van-branding.jpg" width="1280" height="960"
+           alt="The Calvin's Home Fixology work van, lettered with the company's service list and phone number.">
+      <figcaption>The van, photographed by the company. The services below are the ones
+        lettered on its side.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<div class="proof">
+  <div class="wrap proof-grid">
+    <div><span class="n">4.9 / 5</span><span class="l">Google rating</span></div>
+    <div><span class="n">109</span><span class="l">Google reviews</span></div>
+    <div><span class="n">Licensed</span><span class="l">Tennessee contractor &middot; since 2018</span></div>
+  </div>
+</div>
+
+<section id="what">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">What we do</p>
+      <h2>One call covers the punch list and the project.</h2>
+      <p>Plenty of outfits will hang your curtain rods but not frame a room, or frame a room
+        but not come out for a rod. This is the same crew for both.</p>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#6B5531" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div>
+        <h3>Repairs and general maintenance</h3>
+        <p>The running list that never quite gets done &mdash; rotted soffit, a sticking door,
+          wall damage, fixtures that need hanging properly.</p>
+      </div>
+      <div class="card">
+        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#6B5531" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M6 10V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4M4 10v10M20 10v10M9 14h6"/></svg></div>
+        <h3>Carpentry, drywall and walls</h3>
+        <p>Partition walls, framing, hanging and finishing drywall, decks and stairs,
+          and the trim work that makes it look finished.</p>
+      </div>
+      <div class="card">
+        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#6B5531" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z M4 12h16 M12 4v16"/></svg></div>
+        <h3>Tile, floors and finishes</h3>
+        <p>Tile repair and installation, shower surrounds, floor work, painting inside
+          and out, and pressure washing.</p>
+      </div>
+      <div class="card">
+        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#6B5531" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V9l4-3 4 3v11M13 20V9l4-3 4 3v11M3 13h8M13 13h8M3 20h18"/></svg></div>
+        <h3>Fences and outdoor work</h3>
+        <p>Privacy fence installation and repair, masonry, fire pits and the backyard
+          you have been meaning to finish.</p>
+      </div>
+      <div class="card">
+        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#6B5531" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6M12 22v-6M2 12h6M22 12h-6M6 6l4 4M18 6l-4 4M6 18l4-4M18 18l-4-4"/></svg></div>
+        <h3>Water damage put right</h3>
+        <p>When something upstairs lets go, the work is demolition, drying, rebuild and
+          finish &mdash; and somebody walking you through each step.</p>
+      </div>
+      <div class="card">
+        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#6B5531" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V10l8-6 8 6v11z M9 21v-7h6v7"/></svg></div>
+        <h3>Additions and room builds</h3>
+        <p>Room additions taken from framing through drywall and inspection &mdash; the
+          kind of job a handyman turns down.</p>
+      </div>
+    </div>
+
+    <div class="vanlist">
+      <ul>
+        <li>General maintenance</li>
+        <li>Fence installation / repair</li>
+        <li>Carpentry</li>
+        <li>Electrical &amp; plumbing</li>
+        <li>Drywall</li>
+        <li>Wall repair &amp; installation</li>
+      </ul>
+      <ul>
+        <li>Tile repair / installation</li>
+        <li>Painting</li>
+        <li>Pressure washing</li>
+        <li>Gutter extraction</li>
+        <li>Masonry</li>
+        <li>Lock replacement &amp; installation</li>
+      </ul>
+    </div>
+    <p class="vancap">The twelve services above are reproduced word for word from the company's
+      own van, and match the list the business published on its own website.
+      The van also states <b>free estimates</b> and describes the business as
+      <b>licensed and insured</b>. The licence is a matter of public record &mdash; Tennessee
+      contractor licence <b>72074</b>, active, first issued in 2018. Insurance is the
+      company's own statement.</p>
+  </div>
+</section>
+
+<section id="how" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">How it goes</p>
+      <h2>A look, a price, then the work.</h2>
+    </div>
+    <div class="ways">
+      <div class="way">
+        <h3>1. Free estimate</h3>
+        <p>Call and describe it. We come and look at the actual job, because a price given
+          down the phone for work nobody has seen is a guess. The estimate costs nothing.</p>
+      </div>
+      <div class="way b">
+        <h3>2. A start date you are told about</h3>
+        <p>You hear what is happening and when. Customers keep writing the same word in
+          their reviews &mdash; communicative &mdash; from quoting through to finishing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Recent work</p>
+      <h2>Photographs of actual jobs, not stock pictures.</h2>
+      <p>Every image on this page was taken by the company and published on its own Google
+        listing.</p>
+    </div>
+
+    <div class="gal">
+      <figure class="shot">
+        <img src="images/firepit-fence.jpg" width="1150" height="862" loading="lazy"
+             alt="A finished backyard with a stone fire pit, new privacy fence and a picnic table.">
+        <figcaption>Privacy fence, stone fire pit and a built picnic table &mdash; a back lot
+          turned into somewhere to sit.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="images/shower-tile.jpg" width="1000" height="750" loading="lazy"
+             alt="A shower being tiled, with a mosaic accent strip set into the wall.">
+        <figcaption>Shower tile going in, with a mosaic accent band set down the corner.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="images/room-addition.jpg" width="1000" height="750" loading="lazy"
+             alt="A newly built room with finished drywall and new windows installed.">
+        <figcaption>An added room at drywall stage, new windows set and trimmed.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="images/deck-stairs.jpg" width="950" height="712" loading="lazy"
+             alt="New treated timber deck steps and framing under construction.">
+        <figcaption>Treated timber steps and framing &mdash; carpentry done on site.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="images/privacy-fence.jpg" width="1150" height="604" loading="lazy"
+             alt="A long run of new scalloped-top timber privacy fence.">
+        <figcaption>A long run of scalloped privacy fence, with the next bundles stacked
+          ready.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="images/hardwood-floor.jpg" width="900" height="1020" loading="lazy"
+             alt="A refinished hardwood floor in an empty room with fresh paint and trim.">
+        <figcaption>Hardwood brought back, with the walls and trim finished around it.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="images/bath-stripped.jpg" width="1000" height="750" loading="lazy"
+             alt="A bathroom stripped back to the substrate before rebuilding.">
+        <figcaption>The unglamorous half: a bathroom stripped back before any of it goes
+          back together.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">What customers say</p>
+      <h2>4.9 out of 5, across 109 Google reviews.</h2>
+      <p>The five below are published on the company's Google listing. They are quoted as
+        written, trimmed only for length.</p>
+    </div>
+
+    <div class="revs">
+      <div class="rev">
+        <div class="stars" aria-label="5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>&ldquo;I had a flood in my upper bathroom, and Calvin's Home Fixology was amazing
+          from start to finish. He was super thorough and walked me through every single step
+          of the process. Dealing with water damage is stressful, and he made the whole
+          experience so much easier.&rdquo;</p>
+        <p class="who">Tisha S. &middot; Google</p>
+      </div>
+      <div class="rev">
+        <div class="stars" aria-label="5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>&ldquo;Installed a partition wall in my basement, and repaired some soffit that had
+          rotted. They did an excellent job. Only took a couple days&hellip; very communicative
+          throughout the entire process, from quoting to scheduling to starting the job and
+          finishing. Cleaned up after they finish too, one thing that many contractors rarely
+          do.&rdquo;</p>
+        <p class="who">David T. &middot; Google</p>
+      </div>
+      <div class="rev">
+        <div class="stars" aria-label="5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>&ldquo;Did an amazing job on my privacy fence. I am in love with the finished
+          product. My family and I enjoy just sitting in the backyard and letting the kids
+          play&hellip; very professional and got the job done in timely fashion.&rdquo;</p>
+        <p class="who">Chaela B. &middot; Google</p>
+      </div>
+      <div class="rev">
+        <div class="stars" aria-label="5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>&ldquo;A phenomenal job! I highly recommend them! They did an amazing job hanging my
+          curtain rods and helping with several projects around my home. They were
+          professional, reliable, detail-oriented, and made sure everything was done
+          correctly.&rdquo;</p>
+        <p class="who">Constance T. &middot; Google</p>
+      </div>
+      <div class="rev">
+        <div class="stars" aria-label="4 out of 5">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+        <p>&ldquo;The workmanship is great! The new addition is cozy and provides excellent
+          hangout space for my grandkids, friends and family. They started the job quickly and
+          finished without delays! All inspections were passed without any problems or
+          delays... that is always a plus!&rdquo;</p>
+        <p class="who">Vanessa S. &middot; Google</p>
+      </div>
+    </div>
+
+    <p class="revnote">Rating and review count as published by Google. Reviews are the
+      customers' own words and their own opinions.</p>
+  </div>
+</section>
+
+<section id="hours">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Hours</p>
+      <h2>Monday to Friday, 7:30 to 4:30.</h2>
+      <p>Closed Saturday and Sunday. Leave a message outside those hours and it gets
+        picked up the next working morning.</p>
+    </div>
+    <div class="hours">
+      <div class="row"><b>Monday</b><span>7:30 am &ndash; 4:30 pm</span></div>
+      <div class="row"><b>Tuesday</b><span>7:30 am &ndash; 4:30 pm</span></div>
+      <div class="row"><b>Wednesday</b><span>7:30 am &ndash; 4:30 pm</span></div>
+      <div class="row"><b>Thursday</b><span>7:30 am &ndash; 4:30 pm</span></div>
+      <div class="row"><b>Friday</b><span>7:30 am &ndash; 4:30 pm</span></div>
+      <div class="row off"><b>Saturday</b><span>Closed</span></div>
+      <div class="row off"><b>Sunday</b><span>Closed</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="area" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Where we work</p>
+      <h2>Chattanooga and the surrounding area.</h2>
+      <p>The work comes to you. Call and say where you are &mdash; if it is too far to do
+        properly, you will be told that rather than strung along.</p>
+    </div>
+    <div class="btn-row" style="margin-top:0">
+      <a class="btn" href="tel:+14235052708">Call (423)&nbsp;505-2708</a>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Why people call back</p>
+      <h2>The same few things, job after job.</h2>
+    </div>
+    <div class="badges">
+      <div class="badge">
+        <p class="t">You are kept in the loop</p>
+        <p class="d">Quoting, scheduling, starting, finishing. The word customers keep
+          reaching for in their reviews is communicative.</p>
+      </div>
+      <div class="badge">
+        <p class="t">The site gets cleaned up</p>
+        <p class="d">A customer singled it out as the thing &ldquo;many contractors rarely
+          do&rdquo;. It should not be remarkable. It is.</p>
+      </div>
+      <div class="badge">
+        <p class="t">Big enough for permitted work</p>
+        <p class="d">A licensed Tennessee contractor since 2018. One review describes an
+          addition where every inspection passed with no problems and no delays.</p>
+      </div>
+      <div class="badge">
+        <p class="t">Small enough for a half-day job</p>
+        <p class="d">Curtain rods and a list of odd jobs get the same crew as the room
+          addition. You do not need two contractors.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="closing">
+  <div class="wrap">
+    <h2>Tell us what needs doing. The estimate is free.</h2>
+    <p>Monday to Friday, 7:30 am to 4:30 pm.</p>
+    <a class="bignum" href="tel:+14235052708">(423)&nbsp;505-2708</a>
+    <div class="btn-row">
+      <a class="btn btn-gold" href="tel:+14235052708">Call now</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap f-in">
+    <span>Calvin's Home Fixology &middot; Residential contractor &middot; Chattanooga, Tennessee</span>
+    <span><a href="tel:+14235052708">(423)&nbsp;505-2708</a></span>
+  </div>
+</footer>
+
+<div class="callbar"><a href="tel:+14235052708">Call (423)&nbsp;505-2708</a></div>
+
+<!--
+  ===================================================================
+  SAMPLE PAGE - not authorised by the business, and not claiming to be.
+  ===================================================================
+
+  Built from publicly available information only. The business was NOT
+  contacted in any way: no call, no text, no email, no form, no DM.
+
+  Marked noindex,nofollow. Not submitted to any search engine. Carries a
+  visible "sample site" banner. Nothing goes live, gets indexed, or gets
+  pointed at any domain without the owner's say-so.
+
+  If the owner does not want this page to exist, it comes down on request,
+  immediately and without argument.
+
+  -------------------------------------------------------------------
+  DELIBERATE OMISSIONS - each one is a decision, not an oversight
+  -------------------------------------------------------------------
+
+  1. BOTH ADDRESSES ARE OMITTED ENTIRELY, ON PURPOSE.
+     The address on the Google listing is a PO box at a United States
+     Post Office - Google itself labels the listing "Located in: United
+     States Postal Service", and several unrelated businesses use the
+     same street address. It is a mail drop, not premises.
+     Separately, this is a HOME-BASED, SERVICE-AREA BUSINESS: a county
+     business-licence filing and a directory page both give a named
+     residential street address, which is a private house. That address
+     is NOT recorded here, NOT published, and NOT used in any outreach.
+     No street number, no street name, no box number and no ZIP appears
+     anywhere on this page. If this page is ever approved, both stay off
+     unless the owner supplies an address himself and says to use it.
+
+  2. NO SURNAME AND NO PERSONAL NAMES. The owner's full name is public
+     on at least two sites; it is deliberately not used here. "Calvin"
+     appears only as part of the trading name. A crew member named in
+     one public review is not reproduced.
+
+  3. NO PRICES, NO RATES, NO CALL-OUT FEE. None is published anywhere
+     public. Nothing has been estimated, inferred or borrowed from an
+     industry average. "Free estimates" is reproduced because it is
+     lettered on the company's own van and was on its own website.
+
+  4. THE LICENCE IS VERIFIED; THE INSURANCE IS NOT, AND THE PAGE SAYS SO.
+     Tennessee contractor licence 72074 was read directly from the state
+     licensing portal - status Active, expiry 04/30/2028, first issued
+     11 April 2018 - so the licence number and "licensed since 2018" are
+     stated as fact. "Insured" is attributed to the company as its own
+     statement, because no insurer, policy or certificate was seen.
+     "Electrical & plumbing" appears only inside the verbatim van list
+     and is never promoted into a heading: those are separately licensed
+     trades in Tennessee and no such licence was verified.
+
+  5. NO ADVERSE REGULATORY HISTORY IS SHOWN, AND NONE IS HIDDEN FROM THE
+     OWNER. A 2026 state disciplinary record exists and is public. It
+     has no place on the company's own marketing page, but it is written
+     up in full in the internal research file so that nobody involved is
+     caught unaware by it.
+
+  6. NO FOUNDING-YEAR CLAIM BEYOND THE LICENCE. "Since 2018" refers to
+     the licence, which was verified. Secondary sources date the
+     business to 2015; that is not asserted here. No job count, no crew
+     size, no "X years in business".
+
+  7. NO FACES AND NO IDENTIFYING NUMBERS IN THE PHOTOGRAPHS. Two of the
+     ten published photographs were dropped outright: one shows an adult
+     crew member's face, the other shows a child. The privacy-fence
+     photograph was cropped to remove customers' building numbers. All
+     EXIF metadata was stripped; none of the files carried GPS.
+
+  8. NO REVIEWER SURNAMES. Google publishes them in full. This page uses
+     a first name and an initial.
+
+  9. NO URGENCY, NO DEADLINE, NO SCARCITY, NO SEASONAL HOOK, NO
+     DISCOUNT, NO COUNTDOWN. There is no "book before" anything.
+
+ 10. NO COMPETITOR IS NAMED OR IMPLIED, and no claim is made about
+     anyone else's work, price or availability.
+
+ 11. NO EMAIL ADDRESS, NO CONTACT FORM, NO MAP EMBED, NO SOCIAL LINKS,
+     NO CHAT WIDGET, NO ANALYTICS, NO TRACKING, NO COOKIES, NO THIRD-
+     PARTY REQUESTS OF ANY KIND. The page loads nothing from anywhere
+     but its own folder. The telephone number is the only way through,
+     and it is the number the company letters on its own van.
+
+  -------------------------------------------------------------------
+  SOURCES: the company's own Google Business Profile - name, telephone
+  number, rating, review count, opening hours and all ten published
+  photographs; the service list, the "free estimates" line and the
+  "licensed and insured" line read directly off the company's van in
+  its own photograph; the company's own archived website and its own
+  Facebook page, for the "renovations, new construction and remodeling,
+  residential and commercial" wording and the current logo; and the
+  Tennessee Department of Commerce & Insurance licence portal for
+  licence 72074. Full sourcing and verification notes are kept in the
+  internal research file and are not published here.
+  -------------------------------------------------------------------
+-->
+</body>
+</html>
